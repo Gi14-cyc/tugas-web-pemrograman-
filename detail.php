@@ -1,0 +1,227 @@
+<?php
+session_start();
+date_default_timezone_set('Asia/Jakarta');
+
+include "config/koneksi.php";
+
+$id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
+
+if (isset($_POST['like_komentar'])) {
+    $id_komentar_like = (int) $_POST['id_komentar_like'];
+    mysqli_query(
+        $koneksi,
+        "UPDATE komentar SET jumlah_like = jumlah_like + 1 WHERE id='$id_komentar_like' AND artikel_id='$id'"
+    );
+    $_SESSION['liked_komentar'][$id_komentar_like] = true;
+    header("Location: detail.php?id=" . $id . "#komentar-" . $id_komentar_like);
+    exit;
+}
+
+include "includes/header.php";
+include "includes/navbar.php";
+
+$query = mysqli_query(
+    $koneksi,
+    "SELECT artikel.*,
+kategori.nama_kategori,
+users.nama
+FROM artikel
+LEFT JOIN kategori ON artikel.kategori_id = kategori.id
+LEFT JOIN users ON artikel.user_id = users.id
+WHERE artikel.id='$id'"
+);
+
+$data = mysqli_fetch_assoc($query);
+
+if (!$data) {
+    echo "<div class='container mt-5'>";
+    echo "<div class='alert alert-danger'>Artikel tidak ditemukan!</div>";
+    echo "<a href='index.php' class='btn btn-outline-dark'>Kembali ke Beranda</a>";
+    echo "</div>";
+    include "includes/footer.php";
+    exit;
+}
+
+if (isset($_POST['kirim'])) {
+    $nama = htmlspecialchars(trim($_POST['nama']));
+    $email = htmlspecialchars(trim($_POST['email']));
+    $isiKomentar = htmlspecialchars(trim($_POST['komentar']));
+    $parent_id = (!empty($_POST['parent_id'])) ? (int) $_POST['parent_id'] : null;
+
+    if ($parent_id !== null) {
+        mysqli_query(
+            $koneksi,
+            "INSERT INTO komentar
+            (artikel_id, parent_id, nama, email, komentar)
+            VALUES
+            ('$id', '$parent_id', '$nama', '$email', '$isiKomentar')"
+        );
+    } else {
+        mysqli_query(
+            $koneksi,
+            "INSERT INTO komentar
+            (artikel_id, nama, email, komentar)
+            VALUES
+            ('$id', '$nama', '$email', '$isiKomentar')"
+        );
+    }
+
+    echo "
+    <div class='container mt-3'>
+        <div class='alert alert-success'>
+            Komentar berhasil dikirim
+        </div>
+    </div>
+    ";
+}
+
+$komentar = mysqli_query(
+    $koneksi,
+    "SELECT * FROM komentar
+WHERE artikel_id='$id' AND parent_id IS NULL
+ORDER BY id DESC"
+);
+
+$balasan_per_induk = [];
+$query_balasan = mysqli_query(
+    $koneksi,
+    "SELECT * FROM komentar
+WHERE artikel_id='$id' AND parent_id IS NOT NULL
+ORDER BY id ASC"
+);
+
+while ($b = mysqli_fetch_assoc($query_balasan)) {
+    $balasan_per_induk[$b['parent_id']][] = $b;
+}
+?>
+
+<div class="container mt-5 mb-5">
+    <h1 class="mb-3"><?= $data['judul']; ?></h1>
+    <hr class="mb-4">
+
+    <span class="badge bg-warning text-dark px-3 py-2">
+        <?= $data['nama_kategori']; ?>
+    </span>
+
+    <p class="mt-2 text-muted">
+        Oleh : <?= $data['nama']; ?>
+        | 
+        <?= date('d M Y', strtotime($data['tanggal'])); ?>
+    </p>
+
+    <img src="uploads/<?= $data['thumbnail']; ?>" class="img-fluid rounded-3 shadow-sm"
+        style="width: 100%; max-height: 500px; object-fit: cover;">
+
+    <div class="mt-4 fs-6" style="line-height: 1.8;">
+        <?= nl2br($data['isi_berita']); ?>
+    </div>
+
+    <div class="mt-4">
+        <a href="index.php" class="btn btn-outline-dark">
+            ← Kembali ke Beranda
+        </a>
+    </div>
+
+    <hr class="my-5">
+    <h3 class="mb-3">Tulis Komentar</h3>
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label">Nama</label>
+            <input type="text" name="nama" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Komentar</label>
+            <textarea name="komentar" class="form-control" rows="4" required></textarea>
+        </div>
+        <button type="submit" name="kirim" class="btn btn-dark px-4">
+            Kirim Komentar
+        </button>
+    </form>
+
+    <hr class="my-5">
+    <h3 class="mb-4">Komentar Pembaca</h3>
+
+    <?php while ($k = mysqli_fetch_assoc($komentar)): ?>
+        <div class="card mb-3 shadow-sm" id="komentar-<?= $k['id']; ?>">
+            <div class="card-body">
+                <h6 class="fw-bold mb-1"><?= $k['nama']; ?></h6>
+                <small class="text-muted">
+                    <?= date('d F Y H:i', strtotime($k['tanggal'])); ?>
+                </small>
+                <p class="mt-2 mb-3"><?= $k['komentar']; ?></p>
+
+                <div class="d-flex align-items-center gap-2">
+                    <?php $sudah_like = ((int) $k['jumlah_like'] > 0) || !empty($_SESSION['liked_komentar'][$k['id']]); ?>
+                    <form method="POST" class="d-inline">
+                        <input type="hidden" name="id_komentar_like" value="<?= $k['id']; ?>">
+                        <button type="submit" name="like_komentar"
+                            class="btn btn-sm btn-heart <?= $sudah_like ? 'is-liked' : ''; ?>">
+                            <span><?= $sudah_like ? '♥' : '♡'; ?></span>
+                            <span><?= (int) $k['jumlah_like']; ?></span>
+                        </button>
+                    </form>
+
+                    <button type="button" class="btn btn-dark btn-sm" data-bs-toggle="collapse"
+                        data-bs-target="#form-balas-<?= $k['id']; ?>">
+                        Balas
+                    </button>
+                </div>
+
+                <div class="collapse mt-3" id="form-balas-<?= $k['id']; ?>">
+                    <div class="border rounded-3 p-3 bg-light">
+                        <form method="POST">
+                            <input type="hidden" name="parent_id" value="<?= $k['id']; ?>">
+                            <div class="mb-2">
+                                <label class="form-label small">Nama</label>
+                                <input type="text" name="nama" class="form-control form-control-sm" required>
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label small">Email</label>
+                                <input type="email" name="email" class="form-control form-control-sm" required>
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label small">Balasan</label>
+                                <textarea name="komentar" class="form-control form-control-sm" rows="2" required></textarea>
+                            </div>
+                            <button type="submit" name="kirim" class="btn btn-dark btn-sm px-3">
+                                Kirim Balasan
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <?php if (!empty($balasan_per_induk[$k['id']])): ?>
+                    <div class="mt-3 ms-4 ps-3 border-start border-2">
+                        <?php foreach ($balasan_per_induk[$k['id']] as $b): ?>
+                            <?php $sudah_like_balasan = ((int) $b['jumlah_like'] > 0) || !empty($_SESSION['liked_komentar'][$b['id']]); ?>
+                            <div class="card mb-2 border-0 bg-light" id="komentar-<?= $b['id']; ?>">
+                                <div class="card-body py-2 px-3">
+                                    <h6 class="fw-bold mb-0 small"><?= $b['nama']; ?></h6>
+                                    <small class="text-muted" style="font-size: 0.78rem;">
+                                        <?= date('d F Y H:i', strtotime($b['tanggal'])); ?>
+                                    </small>
+                                    <p class="mt-1 mb-2 small"><?= $b['komentar']; ?></p>
+                                    <form method="POST" class="d-inline">
+                                        <input type="hidden" name="id_komentar_like" value="<?= $b['id']; ?>">
+                                        <button type="submit" name="like_komentar"
+                                            class="btn btn-sm btn-heart py-0 px-2 <?= $sudah_like_balasan ? 'is-liked' : ''; ?>"
+                                            style="font-size: 0.78rem;">
+                                            <span><?= $sudah_like_balasan ? '♥' : '♡'; ?></span>
+                                            <span><?= (int) $b['jumlah_like']; ?></span>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                <?php endif; ?>
+            </div>
+        </div>
+    <?php endwhile; ?>
+</div>
+
+<?php include "includes/footer.php"; ?>
