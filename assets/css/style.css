@@ -37,7 +37,7 @@ h2,
    NAVBAR ATAS: TOMBOL GLOSSY COKLAT TUA & MUDA
    ========================================= */
 .navbar .nav-link,
-.navbar .navbar-nav > li > a,
+.navbar .navbar-nav>li>a,
 .navbar .btn-login {
     display: inline-flex !important;
     align-items: center;
@@ -61,7 +61,7 @@ h2,
 }
 
 .navbar .nav-item:last-child .nav-link,
-.navbar .navbar-nav > li:last-child > a,
+.navbar .navbar-nav>li:last-child>a,
 .navbar .btn-login {
     background:
         linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.06) 48%, rgba(255, 255, 255, 0) 50%),
@@ -75,14 +75,14 @@ h2,
 }
 
 .navbar .nav-link:hover,
-.navbar .navbar-nav > li > a:hover,
+.navbar .navbar-nav>li>a:hover,
 .navbar .btn-login:hover {
     transform: translateY(-2px);
     filter: brightness(1.05);
 }
 
 .navbar .nav-link:active,
-.navbar .navbar-nav > li > a:active,
+.navbar .navbar-nav>li>a:active,
 .navbar .btn-login:active {
     transform: translateY(1px);
 }
@@ -127,7 +127,7 @@ h2,
 }
 
 /* Artikel utama/featured sedikit lebih ringkas agar tidak terlalu raksasa */
-.container > .card:first-of-type img,
+.container>.card:first-of-type img,
 .artikel-utama .card img {
     height: 260px;
     max-height: 260px;
@@ -135,36 +135,38 @@ h2,
 
 /* Daftar artikel di bawah "Berita Terbaru" sejajar ke kanan */
 .berita-terbaru-row,
-.berita-terbaru + .row,
-h2:has(+ .row) + .row,
-h3:has(+ .row) + .row {
+.berita-terbaru+.row,
+h2:has(+ .row)+.row,
+h3:has(+ .row)+.row {
     display: flex;
     flex-wrap: wrap;
 }
 
-.berita-terbaru-row > [class*="col-"],
-.berita-terbaru + .row > [class*="col-"],
-h2:has(+ .row) + .row > [class*="col-"],
-h3:has(+ .row) + .row > [class*="col-"] {
+.berita-terbaru-row>[class*="col-"],
+.berita-terbaru+.row>[class*="col-"],
+h2:has(+ .row)+.row>[class*="col-"],
+h3:has(+ .row)+.row>[class*="col-"] {
     flex: 0 0 auto;
     width: 33.333333%;
     margin-bottom: 1.5rem;
 }
 
 @media (max-width: 991.98px) {
-    .berita-terbaru-row > [class*="col-"],
-    .berita-terbaru + .row > [class*="col-"],
-    h2:has(+ .row) + .row > [class*="col-"],
-    h3:has(+ .row) + .row > [class*="col-"] {
+
+    .berita-terbaru-row>[class*="col-"],
+    .berita-terbaru+.row>[class*="col-"],
+    h2:has(+ .row)+.row>[class*="col-"],
+    h3:has(+ .row)+.row>[class*="col-"] {
         width: 50%;
     }
 }
 
 @media (max-width: 575.98px) {
-    .berita-terbaru-row > [class*="col-"],
-    .berita-terbaru + .row > [class*="col-"],
-    h2:has(+ .row) + .row > [class*="col-"],
-    h3:has(+ .row) + .row > [class*="col-"] {
+
+    .berita-terbaru-row>[class*="col-"],
+    .berita-terbaru+.row>[class*="col-"],
+    h2:has(+ .row)+.row>[class*="col-"],
+    h3:has(+ .row)+.row>[class*="col-"] {
         width: 100%;
     }
 }
@@ -433,4 +435,67 @@ h3:has(+ .row) + .row > [class*="col-"] {
     object-fit: cover;
     border-radius: 8px;
     box-shadow: 0 3px 8px rgba(74, 44, 24, 0.18);
+}
+
+/* =========================================
+   PERBAIKAN TOTAL: MENGE CILKAN KONTEN ADMIN
+   ========================================= */
+
+/* 1. Paksa konten mengecil 80% (Pasti bekerja karena class-nya baru) */
+.admin-content-area {
+    zoom: 0.8 !important;
+}
+
+/* 2. Kecilkan Judul "DASHBOARD KETUA" */
+.dashboard-judul {
+    font-size: 20px !important;
+    /* Standar dashboard, tidak raksasa */
+    font-weight: 700 !important;
+    margin-bottom: 5px !important;
+}
+
+.dashboard-hr {
+    margin-top: 5px !important;
+    margin-bottom: 20px !important;
+}
+
+/* 3. Rampingkan Kartu 3D (Kurangi padding/jarak dalamnya) */
+.card-3d-coklat .card-body {
+    padding: 15px !important;
+    /* Bawaan Bootstrap itu 20px+, kita kecilin */
+}
+
+/* 4. Kecilkan Teks di dalam Kartu 3D */
+.card-3d-coklat h5 {
+    font-size: 13px !important;
+    /* Teks "Total Artikel" dkk */
+    margin-bottom: 5px !important;
+}
+
+.card-3d-coklat h2 {
+    font-size: 24px !important;
+    /* Angka totalnya (1, 2, 3) */
+}
+
+/* 5. Rapatkan Jarak Antar Kartu (Bootstrap defaultnya g-4, kita kecilin) */
+.row.g-4 {
+    --bs-gutter-x: 1rem !important;
+    --bs-gutter-y: 1rem !important;
+}
+
+/* 6. Kecilkan juga Sidebar (Menu Kiri) biar seimbang */
+.sidebar-coklat-muda {
+    padding: 15px !important;
+}
+
+.sidebar-judul {
+    font-size: 18px !important;
+    margin-bottom: 15px !important;
+}
+
+.sidebar-link,
+.sidebar-logout {
+    font-size: 13px !important;
+    padding: 8px 12px !important;
+    margin-bottom: 2px !important;
 }

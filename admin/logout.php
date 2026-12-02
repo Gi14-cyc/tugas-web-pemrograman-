@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once "../config/koneksi.php";
 session_destroy();
-header("Location: ../auth/login.php");
+redirect("auth/login.php");
 ?>

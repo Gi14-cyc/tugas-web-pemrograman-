@@ -1,9 +1,9 @@
 <?php
 session_start();
-if(!isset($_SESSION['role'])){
-    header("Location: ../../auth/login.php");
-}
 require_once "../../config/koneksi.php";
+if(!isset($_SESSION['role'])){
+    redirect("auth/login.php");
+}
 
 $query = mysqli_query($koneksi,
 "SELECT artikel.*,
@@ -21,9 +21,9 @@ include "../sidebar.php";
 ?>
 
 <div class="container-fluid">
-    <h2 class="dashboard-judul">Data Artikel</h2>
+    <h2 class="dashboard-judul">ARTIKEL</h2>
     <hr class="dashboard-hr">
-    <a href="tambah.php" class="btn btn-3d-glossy btn-3d-coklat mb-3">
+    <a href="<?= base_url('admin/artikel/tambah.php'); ?>" class="btn btn-3d-glossy btn-3d-coklat mb-3">
         Tambah Artikel
     </a>
 
@@ -49,7 +49,7 @@ include "../sidebar.php";
                     <tr>
                         <td><?= $no++; ?></td>
                         <td>
-                            <img src="../../uploads/<?= $row['thumbnail']; ?>"
+                            <img src="<?= upload_url($row['thumbnail']); ?>"
                                  width="100"
                                  class="thumb-artikel">
                         </td>
@@ -59,13 +59,13 @@ include "../sidebar.php";
                         <td><?= $row['tanggal']; ?></td>
                         <td>
                             <!-- Tombol Edit -->
-                            <a href="edit.php?id=<?= $row['id']; ?>"
+                            <a href="<?= base_url('admin/artikel/edit.php?id=' . (int) $row['id']); ?>"
                                class="btn btn-3d-glossy btn-3d-edit btn-sm">
                                 Edit
                             </a>
                             
                             <!-- Tombol Hapus -->
-                            <a href="hapus.php?id=<?= $row['id']; ?>"
+                            <a href="<?= base_url('admin/artikel/hapus.php?id=' . (int) $row['id']); ?>"
                                class="btn btn-3d-glossy btn-3d-hapus btn-sm"
                                onclick="return confirm('Yakin hapus artikel?')">
                                 Hapus

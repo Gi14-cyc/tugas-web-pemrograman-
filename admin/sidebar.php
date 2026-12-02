@@ -17,14 +17,14 @@ require_once __DIR__ . '/../config/koneksi.php';
             <?php if (isset($_SESSION['role']) && ($_SESSION['role'] == 'ketua' || $_SESSION['role'] == 'admin')) { ?>
                 <li class="nav-item mb-2">
                     <?php if($_SESSION['role'] == 'ketua'){ ?>
-                        <a href="/newsportal/admin/dashboard.php"
+                        <a href="<?= base_url('admin/dashboard.php'); ?>"
                            class="nav-link sidebar-link">
-                            Dashboard
+                            DASHBOARD
                         </a>
                     <?php }else{ ?>
-                        <a href="/newsportal/admin/index.php"
+                        <a href="<?= base_url('admin/index.php'); ?>"
                            class="nav-link sidebar-link">
-                            Dashboard
+                            DASHBOARD
                         </a>
                     <?php } ?>
                 </li>
@@ -33,9 +33,9 @@ require_once __DIR__ . '/../config/koneksi.php';
             <!-- KELOLA USER (KHUSUS KETUA) -->
             <?php if(isset($_SESSION['role']) && $_SESSION['role'] == 'ketua'){ ?>
             <li class="nav-item mb-2">
-                <a href="/newsportal/admin/user.php"
+                <a href="<?= base_url('admin/user.php'); ?>"
                    class="nav-link sidebar-link">
-                    Kelola User
+                    KELOLA USER
                 </a>
             </li>
             <?php } ?>
@@ -43,26 +43,26 @@ require_once __DIR__ . '/../config/koneksi.php';
             <!-- KATEGORI (HANYA KETUA & ADMIN) -->
             <?php if (isset($_SESSION['role']) && ($_SESSION['role'] == 'ketua' || $_SESSION['role'] == 'admin')) { ?>
                 <li class="nav-item mb-2">
-                    <a href="/newsportal/admin/kategori/index.php"
+                    <a href="<?= base_url('admin/kategori/index.php'); ?>"
                        class="nav-link sidebar-link">
-                        Kategori
+                        KATEGORI
                     </a>
                 </li>
             <?php } ?>
 
             <!-- ARTIKEL (SEMUA ROLE BISA AKSES) -->
             <li class="nav-item mb-2">
-                <a href="/newsportal/admin/artikel/index.php"
+                <a href="<?= base_url('admin/artikel/index.php'); ?>"
                    class="nav-link sidebar-link">
-                    Artikel
+                    ARTIKEL
                 </a>
             </li>
 
             <!-- LOGOUT (SEMUA ROLE BISA AKSES) -->
             <li class="nav-item mb-2">
-                <a href="/newsportal/admin/logout.php"
+                <a href="<?= base_url('admin/logout.php'); ?>"
                    class="nav-link sidebar-logout">
-                    Logout
+                    LOGOUT
                 </a>
             </li>
 
@@ -70,4 +70,4 @@ require_once __DIR__ . '/../config/koneksi.php';
     </div>
 
     <!-- CONTENT -->
-    <div class="p-4 w-100">
+     <div class="p-4 w-100 admin-content-area">

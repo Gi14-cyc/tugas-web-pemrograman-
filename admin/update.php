@@ -38,5 +38,5 @@ if($password !== ''){
     WHERE id='$id'");
 }
 
-header("Location:user.php?pesan=edit");
+redirect("admin/user.php?pesan=edit");
 ?>

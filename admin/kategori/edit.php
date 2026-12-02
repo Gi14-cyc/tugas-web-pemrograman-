@@ -1,9 +1,9 @@
 <?php
 session_start();
-if(!isset($_SESSION['role'])){
-    header("Location: ../../auth/login.php");
-}
 require_once "../../config/koneksi.php";
+if(!isset($_SESSION['role'])){
+    redirect("auth/login.php");
+}
 $id = $_GET['id'];
 $data = mysqli_fetch_assoc(mysqli_query($koneksi,
 "SELECT * FROM kategori WHERE id='$id'"));
@@ -15,7 +15,7 @@ if($update){
 echo "
 <script>
 alert('Kategori berhasil diperbarui');
-window.location='index.php';
+window.location='<?= base_url('admin/kategori/index.php'); ?>';
 </script>
 ";
 }
@@ -42,7 +42,7 @@ name="update"
 class="btn btn-primary">
 Update
 </button>
-<a href="index.php"
+<a href="<?= base_url('admin/kategori/index.php'); ?>"
 class="btn btn-secondary">
 Kembali
 </a>

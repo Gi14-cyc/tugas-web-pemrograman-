@@ -1,23 +1,21 @@
 <?php
 session_start();
-if(!isset($_SESSION['role'])){
-    header("Location: ../../auth/login.php");
-    exit;
-}
 require_once "../../config/koneksi.php";
+if(!isset($_SESSION['role'])){
+    redirect("auth/login.php");
+}
 
 $id = isset($_GET['id']) ? intval($_GET['id']) : 0;
 
 if ($id <= 0) {
-    header("Location: index.php");
-    exit;
+    redirect("admin/artikel/index.php");
 }
 
 $query = mysqli_query($koneksi, "SELECT * FROM artikel WHERE id = $id");
 $data = mysqli_fetch_assoc($query);
 
 if (!$data) {
-    echo "<script>alert('Data tidak ditemukan!'); window.location='index.php';</script>";
+    echo "<script>alert('Data tidak ditemukan!'); window.location='<?= base_url('admin/artikel/index.php'); ?>';</script>";
     exit;
 }
 
@@ -39,10 +37,10 @@ if (isset($_POST['update'])) {
         $nama_file_baru = uniqid() . '.' . $ekstensi;
         
         if (in_array($ekstensi, $ekstensi_diperbolehkan) === true) {
-            move_uploaded_file($thumbnail_tmp, '../../uploads/' . $nama_file_baru);
+            move_uploaded_file($thumbnail_tmp, UPLOAD_PATH . $nama_file_baru);
             
-            if (file_exists('../../uploads/' . $data['thumbnail'])) {
-                unlink('../../uploads/' . $data['thumbnail']);
+            if (file_exists(UPLOAD_PATH . $data['thumbnail'])) {
+                unlink(UPLOAD_PATH . $data['thumbnail']);
             }
             
             $stmt = mysqli_prepare($koneksi, "UPDATE artikel SET judul=?, slug=?, kategori_id=?, isi_berita=?, thumbnail=? WHERE id=?");
@@ -56,7 +54,7 @@ if (isset($_POST['update'])) {
     }
     
     if (isset($stmt) && mysqli_stmt_execute($stmt)) {
-        echo "<script>alert('Artikel berhasil diupdate!'); window.location='index.php';</script>";
+        echo "<script>alert('Artikel berhasil diupdate!'); window.location='<?= base_url('admin/artikel/index.php'); ?>';</script>";
     } else {
         echo "<script>alert('Gagal mengupdate artikel.');</script>";
     }
@@ -110,14 +108,14 @@ include "../sidebar.php";
                 <!-- THUMBNAIL -->
                 <div class="mb-3">
                     <label>Thumbnail Saat Ini</label><br>
-                    <img src="../../uploads/<?= $data['thumbnail']; ?>" width="150" class="mb-2 img-thumbnail">
+                    <img src="<?= upload_url($data['thumbnail']); ?>" width="150" class="mb-2 img-thumbnail">
                     <input type="file" name="thumbnail" class="form-control">
                     <small class="text-muted">Kosongkan jika tidak ingin mengubah gambar.</small>
                 </div>
                 
                 <!-- BUTTON -->
                 <button type="submit" name="update" class="btn btn-primary">Simpan Perubahan</button>
-                <a href="index.php" class="btn btn-secondary">Batal</a>
+                <a href="<?= base_url('admin/artikel/index.php'); ?>" class="btn btn-secondary">Batal</a>
                 
             </form>
         </div>

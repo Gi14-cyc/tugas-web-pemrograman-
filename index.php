@@ -77,8 +77,8 @@ while ($kat_tmp = mysqli_fetch_assoc($kategori)) {
             'kategori' => $s_row['nama_kategori'] ?: $kat_tmp['nama_kategori'],
             'waktu' => waktu_lalu($s_row['tanggal']),
             'cuplikan' => substr(strip_tags($s_row['isi_berita']), 0, 200) . '...',
-            'gambar' => 'uploads/' . $s_row['thumbnail'],
-            'link' => 'detail.php?id=' . (int) $s_row['id']
+            'gambar' => upload_url($s_row['thumbnail']),
+            'link' => base_url('detail.php?id=' . (int) $s_row['id'])
         ];
     }
 }
@@ -87,7 +87,7 @@ while ($kat_tmp = mysqli_fetch_assoc($kategori)) {
 <div class="container mt-4">
     <?php if ($hero): ?>
         <div id="hero-portal-utama" class="card shadow border-0">
-            <img id="hero-img" src="uploads/<?= htmlspecialchars($hero['thumbnail']); ?>" class="card-img-top"
+            <img id="hero-img" src="<?= upload_url($hero['thumbnail']); ?>" class="card-img-top"
                 style="height:450px; object-fit:cover; transition: opacity 0.25s ease;">
             <div class="card-body p-4 p-md-5">
                 <div class="mb-2">
@@ -100,7 +100,7 @@ while ($kat_tmp = mysqli_fetch_assoc($kategori)) {
                 </div>
                 <h2 id="hero-judul" class="mt-3"><?= htmlspecialchars($hero['judul']); ?></h2>
                 <p id="hero-cuplikan" class="text-secondary"><?= substr(strip_tags($hero['isi_berita']), 0, 200); ?>...</p>
-                <a id="hero-link" href="detail.php?id=<?= (int) $hero['id']; ?>" class="btn btn-dark px-4">
+                <a id="hero-link" href="<?= base_url('detail.php?id=' . (int) $hero['id']); ?>" class="btn btn-dark px-4">
                     Baca Selengkapnya
                 </a>
             </div>
@@ -114,7 +114,7 @@ while ($kat_tmp = mysqli_fetch_assoc($kategori)) {
         <?php while ($row = mysqli_fetch_assoc($terbaru)): ?>
             <div class="col-md-4 mb-4">
                 <div class="card h-100 shadow-sm">
-                    <img src="uploads/<?= htmlspecialchars($row['thumbnail']); ?>" class="card-img-top"
+                    <img src="<?= upload_url($row['thumbnail']); ?>" class="card-img-top"
                         style="height:220px; object-fit:cover;">
                     <div class="card-body d-flex flex-column">
                         <div>
@@ -131,7 +131,7 @@ while ($kat_tmp = mysqli_fetch_assoc($kategori)) {
                             </p>
                         </div>
                         <div class="mt-auto pt-2">
-                            <a href="detail.php?id=<?= (int) $row['id']; ?>" class="btn btn-outline-dark btn-sm px-3">
+                            <a href="<?= base_url('detail.php?id=' . (int) $row['id']); ?>" class="btn btn-outline-dark btn-sm px-3">
                                 Baca Selengkapnya
                             </a>
                         </div>
@@ -161,7 +161,7 @@ while ($kat_tmp = mysqli_fetch_assoc($kategori)) {
     <div class="container mt-5">
         <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
             <h2 class="mb-0"><?= htmlspecialchars($kat['nama_kategori']); ?></h2>
-            <a href="kategori.php?id=<?= (int) $kat['id']; ?>" class="btn btn-sm btn-outline-dark px-3">
+            <a href="<?= base_url('kategori.php?id=' . (int) $kat['id']); ?>" class="btn btn-sm btn-outline-dark px-3">
                 Lihat Semua
             </a>
         </div>
@@ -169,7 +169,7 @@ while ($kat_tmp = mysqli_fetch_assoc($kategori)) {
             <?php while ($a = mysqli_fetch_assoc($artikel_kategori)): ?>
                 <div class="col-md-4 mb-4">
                     <div class="card h-100 shadow-sm">
-                        <img src="uploads/<?= htmlspecialchars($a['thumbnail']); ?>" class="card-img-top"
+                        <img src="<?= upload_url($a['thumbnail']); ?>" class="card-img-top"
                             style="height:220px; object-fit:cover;">
                         <div class="card-body d-flex flex-column">
                             <div>
@@ -183,7 +183,7 @@ while ($kat_tmp = mysqli_fetch_assoc($kategori)) {
                                 </p>
                             </div>
                             <div class="mt-auto pt-2">
-                                <a href="detail.php?id=<?= (int) $a['id']; ?>" class="btn btn-dark btn-sm px-3">
+                                <a href="<?= base_url('detail.php?id=' . (int) $a['id']); ?>" class="btn btn-dark btn-sm px-3">
                                     Baca Selengkapnya
                                 </a>
                             </div>

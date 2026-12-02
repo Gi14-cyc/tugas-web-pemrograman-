@@ -12,5 +12,5 @@ mysqli_query($koneksi,
 VALUES
 ('$nama', '$email', '$password', '$role')");
 
-header("Location:user.php?pesan=tambah");
+redirect("admin/user.php?pesan=tambah");
 ?>

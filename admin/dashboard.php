@@ -1,14 +1,12 @@
 <?php
 session_start();
+require_once "../config/koneksi.php";
 if (!isset($_SESSION['role'])) {
-    header("Location: ../auth/login.php");
-    exit;
+    redirect("auth/login.php");
 }
 if ($_SESSION['role'] != 'ketua') {
-    header("Location: ../admin/index.php");
-    exit;
+    redirect("admin/index.php");
 }
-require_once "../config/koneksi.php";
 
 /* HITUNG TOTAL ARTIKEL */
 $artikel = mysqli_query($koneksi, "SELECT COUNT(*) as total_artikel FROM artikel");
@@ -32,7 +30,7 @@ include "header.php";
 include "sidebar.php";
 ?>
 
-<h2 class="dashboard-judul">Dashboard Ketua Portal Berita</h2>
+<h2 class="dashboard-judul">DASHBOARD KETUA</h2>
 <hr class="dashboard-hr">
 <div class="row g-4">
 

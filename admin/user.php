@@ -1,17 +1,15 @@
 <?php
 session_start();
+require_once "../config/koneksi.php";
 
 if (!isset($_SESSION['role'])) {
-    header("Location: ../auth/login.php");
-    exit;
+    redirect("auth/login.php");
 }
 
 if ($_SESSION['role'] != 'ketua') {
-    header("Location: ../admin/index.php");
-    exit;
+    redirect("admin/index.php");
 }
 
-require_once "../config/koneksi.php";
 include "header.php";
 include "sidebar.php";
 
@@ -23,7 +21,7 @@ ORDER BY id DESC"
 ?>
 
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h2 class="dashboard-judul mb-0">Kelola User</h2>
+    <h2 class="dashboard-judul mb-0">KELOLA USER</h2>
     <button class="btn btn-3d-glossy btn-3d-coklat" data-bs-toggle="modal" data-bs-target="#modalTambah">
         + Tambah User
     </button>
@@ -77,7 +75,7 @@ ORDER BY id DESC"
                                     data-bs-target="#edit<?= $u['id']; ?>">
                                     Edit
                                 </button>
-                                <a href="hapus.php?id=<?= $u['id']; ?>" class="btn btn-3d-glossy btn-3d-hapus btn-sm"
+                                <a href="<?= base_url('admin/hapus.php?id=' . (int) $u['id']); ?>" class="btn btn-3d-glossy btn-3d-hapus btn-sm"
                                     onclick="return confirm('Yakin ingin menghapus user ini?')">
                                     Hapus
                                 </a>
@@ -100,9 +98,9 @@ while ($u = mysqli_fetch_assoc($user)):
     <div class="modal fade" id="edit<?= $u['id']; ?>" tabindex="-1">
         <div class="modal-dialog">
             <div class="modal-content">
-                <form action="update.php" method="POST">
+                <form action="<?= base_url('admin/update.php'); ?>" method="POST">
                     <div class="modal-header">
-                        <h5 class="modal-title">Edit User</h5>
+                        <h5 class="modal-title">EDIT USER</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
@@ -155,9 +153,9 @@ while ($u = mysqli_fetch_assoc($user)):
 <div class="modal fade" id="modalTambah">
     <div class="modal-dialog">
         <div class="modal-content">
-            <form action="simpan.php" method="POST">
+            <form action="<?= base_url('admin/simpan.php'); ?>" method="POST">
                 <div class="modal-header">
-                    <h5 class="modal-title">Tambah User</h5>
+                    <h5 class="modal-title">TAMBAH USER</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">

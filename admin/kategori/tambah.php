@@ -1,16 +1,16 @@
 <?php
 session_start();
-if(!isset($_SESSION['role'])){
-    header("Location: ../../auth/login.php");
-}
 require_once "../../config/koneksi.php";
+if(!isset($_SESSION['role'])){
+    redirect("auth/login.php");
+}
 
 if(isset($_POST['simpan'])){
     $nama = $_POST['nama_kategori'];
     mysqli_query($koneksi,
     "INSERT INTO kategori(nama_kategori)
     VALUES('$nama')");
-    header("Location:index.php");
+    redirect("admin/kategori/index.php");
 }
 
 include "../header.php";
@@ -35,7 +35,7 @@ include "../sidebar.php";
                         class="btn btn-primary">
                     Simpan
                 </button>
-                <a href="index.php"
+                <a href="<?= base_url('admin/kategori/index.php'); ?>"
                    class="btn btn-secondary">
                     Kembali
                 </a>

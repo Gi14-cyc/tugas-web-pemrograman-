@@ -7,5 +7,5 @@ mysqli_query($koneksi,
 "DELETE FROM users
 WHERE id='$id'");
 
-header("Location:user.php?pesan=hapus");
+redirect("admin/user.php?pesan=hapus");
 ?>

@@ -1,10 +1,9 @@
 <?php
 session_start();
-if (!isset($_SESSION['role'])) {
-    header("Location: ../auth/login.php");
-    exit;
-}
 require_once "../config/koneksi.php";
+if (!isset($_SESSION['role'])) {
+    redirect("auth/login.php");
+}
 
 /* HITUNG TOTAL ARTIKEL */
 $artikel = mysqli_query($koneksi, "SELECT COUNT(*) as total_artikel FROM artikel");
@@ -18,7 +17,7 @@ include "header.php";
 include "sidebar.php";
 ?>
 
-<h2 class="dashboard-judul">Dashboard Admin Portal Berita</h2>
+<h2 class="dashboard-judul">DASHBOARD ADMIN</h2>
 <hr class="dashboard-hr">
 <div class="row g-4">
 

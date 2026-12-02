@@ -63,7 +63,7 @@ LIMIT $offset, $limit"
     </h2>
     <hr class="mb-4">
 
-    <form method="GET">
+    <form method="GET" action="<?= base_url('kategori.php'); ?>">
         <input type="hidden" name="id" value="<?= $id_kategori; ?>">
         <div class="input-group mb-4">
             <input type="text" name="keyword" class="form-control" placeholder="Cari artikel..."
@@ -83,7 +83,7 @@ LIMIT $offset, $limit"
             <?php while ($row = mysqli_fetch_assoc($artikel)): ?>
                 <div class="col-md-4 mb-4">
                     <div class="card h-100 shadow-sm">
-                        <img src="uploads/<?= htmlspecialchars($row['thumbnail']); ?>" class="card-img-top"
+                        <img src="<?= upload_url($row['thumbnail']); ?>" class="card-img-top"
                             style="height:220px; object-fit:cover;">
                         <div class="card-body d-flex flex-column">
                             <div>
@@ -99,7 +99,7 @@ LIMIT $offset, $limit"
                                 </p>
                             </div>
                             <div class="mt-auto pt-2">
-                                <a href="detail.php?id=<?= (int) $row['id']; ?>" class="btn btn-outline-dark btn-sm px-3">
+                                <a href="<?= base_url('detail.php?id=' . (int) $row['id']); ?>" class="btn btn-outline-dark btn-sm px-3">
                                     Baca Selengkapnya
                                 </a>
                             </div>
@@ -117,7 +117,7 @@ LIMIT $offset, $limit"
                 <?php if ($page > 1): ?>
                     <li class="page-item">
                         <a class="page-link"
-                            href="?id=<?= $id_kategori; ?>&keyword=<?= urlencode($keyword); ?>&page=<?= $page - 1; ?>">
+                            href="<?= base_url('kategori.php?id=' . $id_kategori . '&keyword=' . urlencode($keyword) . '&page=' . ($page - 1)); ?>">
                             Previous
                         </a>
                     </li>
@@ -126,7 +126,7 @@ LIMIT $offset, $limit"
                 <?php for ($i = 1; $i <= $total_page; $i++): ?>
                     <li class="page-item <?= ($i == $page) ? 'active' : ''; ?>">
                         <a class="page-link"
-                            href="?id=<?= $id_kategori; ?>&keyword=<?= urlencode($keyword); ?>&page=<?= $i; ?>">
+                            href="<?= base_url('kategori.php?id=' . $id_kategori . '&keyword=' . urlencode($keyword) . '&page=' . $i); ?>">
                             <?= $i; ?>
                         </a>
                     </li>
@@ -135,7 +135,7 @@ LIMIT $offset, $limit"
                 <?php if ($page < $total_page): ?>
                     <li class="page-item">
                         <a class="page-link"
-                            href="?id=<?= $id_kategori; ?>&keyword=<?= urlencode($keyword); ?>&page=<?= $page + 1; ?>">
+                            href="<?= base_url('kategori.php?id=' . $id_kategori . '&keyword=' . urlencode($keyword) . '&page=' . ($page + 1)); ?>">
                             Next
                         </a>
                     </li>
@@ -146,7 +146,7 @@ LIMIT $offset, $limit"
     <?php endif; ?>
 
     <div class="mt-4 mb-5">
-        <a href="index.php" class="btn btn-outline-dark">
+        <a href="<?= base_url('index.php'); ?>" class="btn btn-outline-dark">
             ← Kembali ke Beranda
         </a>
     </div>

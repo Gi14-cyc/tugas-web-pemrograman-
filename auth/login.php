@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once "../config/koneksi.php";
+require_once __DIR__ . "/../config/koneksi.php";
 
 if (isset($_POST['login'])) {
     // Mengamankan input email dari SQL Injection
@@ -18,16 +18,13 @@ if (isset($_POST['login'])) {
 
             // Pengaturan Redirect Berdasarkan Role
             if ($data['role'] == 'ketua') {
-                header("Location: ../admin/dashboard.php");
-                exit;
+                redirect("admin/dashboard.php");
             } elseif ($data['role'] == 'penulis') {
                 // Arahkan penulis ke halaman kelola artikel
-                header("Location: ../admin/artikel.php"); 
-                exit;
+                redirect("admin/artikel/index.php");
             } else {
                 // Admin
-                header("Location: ../admin/index.php");
-                exit;
+                redirect("admin/index.php");
             }
         } else {
             $error = "Password salah!";

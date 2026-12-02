@@ -6,14 +6,26 @@ include "config/koneksi.php";
 
 $id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
 
+// ==========================================
+// PERBAIKAN 1: CEK SESSION SEBELUM LIKE
+// ==========================================
 if (isset($_POST['like_komentar'])) {
     $id_komentar_like = (int) $_POST['id_komentar_like'];
-    mysqli_query(
-        $koneksi,
-        "UPDATE komentar SET jumlah_like = jumlah_like + 1 WHERE id='$id_komentar_like' AND artikel_id='$id'"
-    );
-    $_SESSION['liked_komentar'][$id_komentar_like] = true;
-    header("Location: detail.php?id=" . $id . "#komentar-" . $id_komentar_like);
+    
+    // Cek apakah user ini (berdasarkan session browser) sudah like komentar ini?
+    if (empty($_SESSION['liked_komentar'][$id_komentar_like])) {
+        
+        // Jika belum, baru jalankan UPDATE
+        mysqli_query(
+            $koneksi,
+            "UPDATE komentar SET jumlah_like = jumlah_like + 1 WHERE id='$id_komentar_like' AND artikel_id='$id'"
+        );
+        
+        // Tandai di session bahwa user ini sudah like
+        $_SESSION['liked_komentar'][$id_komentar_like] = true;
+    }
+    
+    header("Location: " . base_url("detail.php?id=" . $id) . "#komentar-" . $id_komentar_like);
     exit;
 }
 
@@ -36,7 +48,7 @@ $data = mysqli_fetch_assoc($query);
 if (!$data) {
     echo "<div class='container mt-5'>";
     echo "<div class='alert alert-danger'>Artikel tidak ditemukan!</div>";
-    echo "<a href='index.php' class='btn btn-outline-dark'>Kembali ke Beranda</a>";
+    echo "<a href='" . base_url('index.php') . "' class='btn btn-outline-dark'>Kembali ke Beranda</a>";
     echo "</div>";
     include "includes/footer.php";
     exit;
@@ -109,7 +121,7 @@ while ($b = mysqli_fetch_assoc($query_balasan)) {
         <?= date('d M Y', strtotime($data['tanggal'])); ?>
     </p>
 
-    <img src="uploads/<?= $data['thumbnail']; ?>" class="img-fluid rounded-3 shadow-sm"
+    <img src="<?= upload_url($data['thumbnail']); ?>" class="img-fluid rounded-3 shadow-sm"
         style="width: 100%; max-height: 500px; object-fit: cover;">
 
     <div class="mt-4 fs-6" style="line-height: 1.8;">
@@ -117,7 +129,7 @@ while ($b = mysqli_fetch_assoc($query_balasan)) {
     </div>
 
     <div class="mt-4">
-        <a href="index.php" class="btn btn-outline-dark">
+        <a href="<?= base_url('index.php'); ?>" class="btn btn-outline-dark">
             ← Kembali ke Beranda
         </a>
     </div>
@@ -155,10 +167,13 @@ while ($b = mysqli_fetch_assoc($query_balasan)) {
                 <p class="mt-2 mb-3"><?= $k['komentar']; ?></p>
 
                 <div class="d-flex align-items-center gap-2">
-                    <?php $sudah_like = ((int) $k['jumlah_like'] > 0) || !empty($_SESSION['liked_komentar'][$k['id']]); ?>
+                    <!-- PERBAIKAN 2: Cek murni dari session (bukan dari jumlah_like) -->
+                    <?php $sudah_like = !empty($_SESSION['liked_komentar'][$k['id']]); ?>
+                    
                     <form method="POST" class="d-inline">
                         <input type="hidden" name="id_komentar_like" value="<?= $k['id']; ?>">
-                        <button type="submit" name="like_komentar"
+                        <!-- PERBAIKAN 3: Tambahkan atribut 'disabled' jika sudah like -->
+                        <button type="submit" name="like_komentar" <?= $sudah_like ? 'disabled' : ''; ?>
                             class="btn btn-sm btn-heart <?= $sudah_like ? 'is-liked' : ''; ?>">
                             <span><?= $sudah_like ? '♥' : '♡'; ?></span>
                             <span><?= (int) $k['jumlah_like']; ?></span>
@@ -197,7 +212,9 @@ while ($b = mysqli_fetch_assoc($query_balasan)) {
                 <?php if (!empty($balasan_per_induk[$k['id']])): ?>
                     <div class="mt-3 ms-4 ps-3 border-start border-2">
                         <?php foreach ($balasan_per_induk[$k['id']] as $b): ?>
-                            <?php $sudah_like_balasan = ((int) $b['jumlah_like'] > 0) || !empty($_SESSION['liked_komentar'][$b['id']]); ?>
+                            <!-- PERBAIKAN UNTUK BALASAN -->
+                            <?php $sudah_like_balasan = !empty($_SESSION['liked_komentar'][$b['id']]); ?>
+                            
                             <div class="card mb-2 border-0 bg-light" id="komentar-<?= $b['id']; ?>">
                                 <div class="card-body py-2 px-3">
                                     <h6 class="fw-bold mb-0 small"><?= $b['nama']; ?></h6>
@@ -207,7 +224,7 @@ while ($b = mysqli_fetch_assoc($query_balasan)) {
                                     <p class="mt-1 mb-2 small"><?= $b['komentar']; ?></p>
                                     <form method="POST" class="d-inline">
                                         <input type="hidden" name="id_komentar_like" value="<?= $b['id']; ?>">
-                                        <button type="submit" name="like_komentar"
+                                        <button type="submit" name="like_komentar" <?= $sudah_like_balasan ? 'disabled' : ''; ?>
                                             class="btn btn-sm btn-heart py-0 px-2 <?= $sudah_like_balasan ? 'is-liked' : ''; ?>"
                                             style="font-size: 0.78rem;">
                                             <span><?= $sudah_like_balasan ? '♥' : '♡'; ?></span>

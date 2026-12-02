@@ -1,9 +1,9 @@
 <?php
 session_start();
-if(!isset($_SESSION['role'])){
-    header("Location: ../../auth/login.php");
-}
 require_once "../../config/koneksi.php";
+if(!isset($_SESSION['role'])){
+    redirect("auth/login.php");
+}
 
 /* AMBIL DATA KATEGORI */
 $kategori = mysqli_query($koneksi,
@@ -19,7 +19,7 @@ if(isset($_POST['simpan'])){
     /* UPLOAD GAMBAR */
     $gambar = $_FILES['thumbnail']['name'];
     $tmp = $_FILES['thumbnail']['tmp_name'];
-    move_uploaded_file($tmp, "../../uploads/".$gambar);
+    move_uploaded_file($tmp, UPLOAD_PATH . $gambar);
 
     /* INSERT DATABASE */
     $simpan = mysqli_query($koneksi,
@@ -32,7 +32,7 @@ if(isset($_POST['simpan'])){
         echo "
         <script>
         alert('Artikel berhasil ditambahkan');
-        window.location='index.php';
+        window.location='<?= base_url('admin/artikel/index.php'); ?>';
         </script>
         ";
     }
@@ -91,7 +91,7 @@ include "../sidebar.php";
                         class="btn btn-primary">
                     Simpan Artikel
                 </button>
-                <a href="index.php" class="btn btn-secondary">
+                <a href="<?= base_url('admin/artikel/index.php'); ?>" class="btn btn-secondary">
                     Kembali
                 </a>
             </form>

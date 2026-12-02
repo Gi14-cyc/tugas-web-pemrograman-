@@ -11,7 +11,7 @@ include "includes/navbar.php";
             <p class="lead">
                 NewsPortal adalah media informasi digital yang menyajikan
                 berita terkini, terpercaya, dan informatif dari berbagai
-                kategori seperti Teknologi, Pendidikan, Politik, Ekonomi,
+                kategori seperti Teknologi, Pendidikan, Politik, Ekonomi,Makanan, 
                 Olahraga, dan Hiburan.
             </p>
             <p class="text-secondary">
@@ -87,7 +87,7 @@ include "includes/navbar.php";
             <h3 class="mb-3">Struktur Redaksi</h3>
             <ul class="list-group list-group-flush border rounded-3 bg-white shadow-sm">
                 <li class="list-group-item bg-transparent">
-                    <p class="mb-0">Pemimpin Umum : Ahmad Nugroho</p>
+                    <p class="mb-0">Pemimpin Umum : Yustika Gian</p>
                 </li>
                 <li class="list-group-item bg-transparent">
                     <p class="mb-0">Pemimpin Redaksi : Budi Santoso</p>

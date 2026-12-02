@@ -1,19 +1,18 @@
 <?php
 session_start();
-if(!isset($_SESSION['role'])){
-    header("Location: ../../auth/login.php");
-    exit;
-}
 require_once "../../config/koneksi.php";
+if(!isset($_SESSION['role'])){
+    redirect("auth/login.php");
+}
 $data = mysqli_query($koneksi, "SELECT * FROM kategori");
 include "../header.php";
 include "../sidebar.php";
 ?>
 
 <div class="container-fluid">
-    <h2 class="dashboard-judul">Data Kategori</h2>
+    <h2 class="dashboard-judul">KATEGORI</h2>
     <hr class="dashboard-hr">
-    <a href="tambah.php" class="btn btn-3d-glossy btn-3d-coklat mb-3">
+    <a href="<?= base_url('admin/kategori/tambah.php'); ?>" class="btn btn-3d-glossy btn-3d-coklat mb-3">
         Tambah Kategori
     </a>
 
@@ -36,11 +35,11 @@ include "../sidebar.php";
                         <td><?= $no++; ?></td>
                         <td><?= $row['nama_kategori']; ?></td>
                         <td>
-                            <a href="edit.php?id=<?= $row['id']; ?>"
+                            <a href="<?= base_url('admin/kategori/edit.php?id=' . (int) $row['id']); ?>"
                                class="btn btn-3d-glossy btn-3d-edit btn-sm">
                                 Edit
                             </a>
-                            <a href="hapus.php?id=<?= $row['id']; ?>"
+                            <a href="<?= base_url('admin/kategori/hapus.php?id=' . (int) $row['id']); ?>"
                                class="btn btn-3d-glossy btn-3d-hapus btn-sm"
                                onclick="return confirm('Yakin hapus data?')">
                                 Hapus
