@@ -1,7 +1,7 @@
 <?php
 session_start();
 require_once "../../config/koneksi.php";
-if(!isset($_SESSION['role'])){
+if (!isset($_SESSION['role'])) {
     redirect("auth/login.php");
 }
 $data = mysqli_query($koneksi, "SELECT * FROM kategori");
@@ -29,23 +29,23 @@ include "../sidebar.php";
                 <tbody>
                     <?php
                     $no = 1;
-                    while($row = mysqli_fetch_assoc($data)) :
-                    ?>
-                    <tr>
-                        <td><?= $no++; ?></td>
-                        <td><?= $row['nama_kategori']; ?></td>
-                        <td>
-                            <a href="<?= base_url('admin/kategori/edit.php?id=' . (int) $row['id']); ?>"
-                               class="btn btn-3d-glossy btn-3d-edit btn-sm">
-                                Edit
-                            </a>
-                            <a href="<?= base_url('admin/kategori/hapus.php?id=' . (int) $row['id']); ?>"
-                               class="btn btn-3d-glossy btn-3d-hapus btn-sm"
-                               onclick="return confirm('Yakin hapus data?')">
-                                Hapus
-                            </a>
-                        </td>
-                    </tr>
+                    while ($row = mysqli_fetch_assoc($data)):
+                        ?>
+                        <tr>
+                            <td><?= $no++; ?></td>
+                            <td><?= $row['nama_kategori']; ?></td>
+                            <td>
+                                <a href="<?= base_url('admin/kategori/edit.php?id=' . (int) $row['id']); ?>"
+                                    class="btn btn-3d-glossy btn-3d-edit btn-sm">
+                                    Edit
+                                </a>
+                                <a href="<?= base_url('admin/kategori/hapus.php?id=' . (int) $row['id']); ?>"
+                                    class="btn btn-3d-glossy btn-3d-hapus btn-sm"
+                                    onclick="return confirm('Yakin hapus data?')">
+                                    Hapus
+                                </a>
+                            </td>
+                        </tr>
                     <?php endwhile; ?>
                 </tbody>
             </table>

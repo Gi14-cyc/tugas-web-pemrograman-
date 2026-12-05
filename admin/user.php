@@ -28,14 +28,14 @@ ORDER BY id DESC"
 </div>
 <hr class="dashboard-hr">
 
-<!-- Pesan Notifikasi -->
+
 <?php if (isset($_GET['pesan'])): ?>
     <div class="alert alert-success">
         Data user berhasil <?= htmlspecialchars($_GET['pesan']); ?>
     </div>
 <?php endif; ?>
 
-<!-- Tabel User -->
+
 <div class="card kelola-card border-0">
     <div class="card-body">
         <div class="table-responsive">
@@ -60,14 +60,15 @@ ORDER BY id DESC"
                             <td><?= htmlspecialchars($u['email']); ?></td>
                             <td>
                                 <?php if ($u['role'] == 'ketua') { ?>
-                                    <!-- KETUA: Coklat Tua -->
+
                                     <span class="badge" style="background-color: #4b2613; color: #fffaf5;">Ketua</span>
                                 <?php } elseif ($u['role'] == 'admin') { ?>
-                                    <!-- ADMIN: Coklat Medium -->
+
                                     <span class="badge" style="background-color: #8b5a2b; color: #ffffff;">Admin</span>
                                 <?php } else { ?>
-                                    <!-- PENULIS: Coklat Susu Muda -->
-                                    <span class="badge" style="background-color: #e7d3be; color: #4b2613; border: 1px solid #4b2613;">Penulis</span>
+
+                                    <span class="badge"
+                                        style="background-color: #e7d3be; color: #4b2613; border: 1px solid #4b2613;">Penulis</span>
                                 <?php } ?>
                             </td>
                             <td>
@@ -75,7 +76,8 @@ ORDER BY id DESC"
                                     data-bs-target="#edit<?= $u['id']; ?>">
                                     Edit
                                 </button>
-                                <a href="<?= base_url('admin/hapus.php?id=' . (int) $u['id']); ?>" class="btn btn-3d-glossy btn-3d-hapus btn-sm"
+                                <a href="<?= base_url('admin/hapus.php?id=' . (int) $u['id']); ?>"
+                                    class="btn btn-3d-glossy btn-3d-hapus btn-sm"
                                     onclick="return confirm('Yakin ingin menghapus user ini?')">
                                     Hapus
                                 </a>
@@ -88,13 +90,11 @@ ORDER BY id DESC"
     </div>
 </div>
 
-<!-- ======================================================= -->
-<!-- MODAL EDIT (DI LUAR TABEL)                              -->
-<!-- ======================================================= -->
-<?php 
-mysqli_data_seek($user, 0); 
-while ($u = mysqli_fetch_assoc($user)): 
-?>
+
+<?php
+mysqli_data_seek($user, 0);
+while ($u = mysqli_fetch_assoc($user)):
+    ?>
     <div class="modal fade" id="edit<?= $u['id']; ?>" tabindex="-1">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -108,8 +108,8 @@ while ($u = mysqli_fetch_assoc($user)):
 
                         <div class="mb-3">
                             <label>Nama</label>
-                            <input type="text" name="nama" value="<?= htmlspecialchars($u['nama']); ?>"
-                                class="form-control" required>
+                            <input type="text" name="nama" value="<?= htmlspecialchars($u['nama']); ?>" class="form-control"
+                                required>
                         </div>
 
                         <div class="mb-3">
@@ -149,7 +149,7 @@ while ($u = mysqli_fetch_assoc($user)):
     </div>
 <?php endwhile; ?>
 
-<!-- MODAL TAMBAH USER -->
+
 <div class="modal fade" id="modalTambah">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -191,4 +191,4 @@ while ($u = mysqli_fetch_assoc($user)):
     </div>
 </div>
 
-<?php include "footer.php"; ?> 
+<?php include "footer.php"; ?>

@@ -33,9 +33,7 @@ h2,
     letter-spacing: -0.02em;
 }
 
-/* =========================================
-   NAVBAR ATAS: TOMBOL GLOSSY COKLAT TUA & MUDA
-   ========================================= */
+
 .navbar .nav-link,
 .navbar .navbar-nav>li>a,
 .navbar .btn-login {
@@ -105,9 +103,7 @@ h2,
     color: #23140c;
 }
 
-/* =========================================
-   KARTU ARTIKEL, GAMBAR LEBIH KECIL & BERJEJER KE KANAN
-   ========================================= */
+
 .card {
     background-color: var(--bg-kartu);
     border: 1px solid var(--garis-halus);
@@ -126,14 +122,14 @@ h2,
     transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Artikel utama/featured sedikit lebih ringkas agar tidak terlalu raksasa */
+
 .container>.card:first-of-type img,
 .artikel-utama .card img {
     height: 260px;
     max-height: 260px;
 }
 
-/* Daftar artikel di bawah "Berita Terbaru" sejajar ke kanan */
+
 .berita-terbaru-row,
 .berita-terbaru+.row,
 h2:has(+ .row)+.row,
@@ -195,7 +191,7 @@ h3:has(+ .row)+.row>[class*="col-"] {
     color: var(--warna-aksen);
 }
 
-/* Ganti aksen kuning/warning/gold menjadi coklat muda */
+
 .bg-warning,
 .badge.bg-warning,
 .btn-warning,
@@ -205,7 +201,7 @@ h3:has(+ .row)+.row>[class*="col-"] {
     color: #23140c !important;
 }
 
-/* Tombol Like Hati Komentar */
+
 .btn-heart {
     display: inline-flex;
     align-items: center;
@@ -230,9 +226,7 @@ h3:has(+ .row)+.row>[class*="col-"] {
     font-weight: 600;
 }
 
-/* =========================================
-   KARTU 3D GLOSSY COKLAT (dashboard.php)
-   ========================================= */
+
 .card-3d-coklat {
     position: relative;
     overflow: hidden;
@@ -276,9 +270,7 @@ h3:has(+ .row)+.row>[class*="col-"] {
     text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
-/* =========================================
-   SIDEBAR COKLAT MUDA SEDIKIT LEBIH GELAP
-   ========================================= */
+
 .sidebar-coklat-muda {
     background-color: #e2ceba !important;
     border-right: 1px solid rgba(75, 38, 19, 0.18);
@@ -314,9 +306,7 @@ h3:has(+ .row)+.row>[class*="col-"] {
     color: #7f1515 !important;
 }
 
-/* =========================================
-   KELOLA USER: TABEL COKLAT & TOMBOL 3D GLOSSY
-   ========================================= */
+
 .kelola-card {
     background: linear-gradient(160deg, #fffdfb 0%, #f7f1ea 100%) !important;
     border: 1px solid rgba(75, 38, 19, 0.18) !important;
@@ -409,7 +399,7 @@ h3:has(+ .row)+.row>[class*="col-"] {
         0 1px 0 #8f5c34 !important;
 }
 
-/* Tombol Hapus - Coklat Tua Glossy 3D */
+
 .btn-3d-hapus {
     background:
         linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.06) 48%, rgba(255, 255, 255, 0) 50%),
@@ -428,7 +418,7 @@ h3:has(+ .row)+.row>[class*="col-"] {
         0 1px 0 #23140c !important;
 }
 
-/* Ukuran thumbnail di tabel kelola artikel */
+
 .kelola-table .thumb-artikel {
     width: 110px !important;
     height: 75px !important;
@@ -437,19 +427,15 @@ h3:has(+ .row)+.row>[class*="col-"] {
     box-shadow: 0 3px 8px rgba(74, 44, 24, 0.18);
 }
 
-/* =========================================
-   PERBAIKAN TOTAL: MENGE CILKAN KONTEN ADMIN
-   ========================================= */
 
-/* 1. Paksa konten mengecil 80% (Pasti bekerja karena class-nya baru) */
 .admin-content-area {
     zoom: 0.8 !important;
 }
 
-/* 2. Kecilkan Judul "DASHBOARD KETUA" */
+
 .dashboard-judul {
     font-size: 20px !important;
-    /* Standar dashboard, tidak raksasa */
+
     font-weight: 700 !important;
     margin-bottom: 5px !important;
 }
@@ -459,31 +445,31 @@ h3:has(+ .row)+.row>[class*="col-"] {
     margin-bottom: 20px !important;
 }
 
-/* 3. Rampingkan Kartu 3D (Kurangi padding/jarak dalamnya) */
+
 .card-3d-coklat .card-body {
     padding: 15px !important;
-    /* Bawaan Bootstrap itu 20px+, kita kecilin */
+
 }
 
-/* 4. Kecilkan Teks di dalam Kartu 3D */
+
 .card-3d-coklat h5 {
     font-size: 13px !important;
-    /* Teks "Total Artikel" dkk */
+
     margin-bottom: 5px !important;
 }
 
 .card-3d-coklat h2 {
     font-size: 24px !important;
-    /* Angka totalnya (1, 2, 3) */
+
 }
 
-/* 5. Rapatkan Jarak Antar Kartu (Bootstrap defaultnya g-4, kita kecilin) */
+
 .row.g-4 {
     --bs-gutter-x: 1rem !important;
     --bs-gutter-y: 1rem !important;
 }
 
-/* 6. Kecilkan juga Sidebar (Menu Kiri) biar seimbang */
+
 .sidebar-coklat-muda {
     padding: 15px !important;
 }

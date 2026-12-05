@@ -40,19 +40,19 @@ if (!defined('BASE_URL')) {
     }
 }
 
-/** URL lengkap ke sebuah file/halaman. Contoh: base_url('detail.php?id=1') */
+
 function base_url($path = '')
 {
     return BASE_URL . ltrim($path, '/');
 }
 
-/** URL gambar di folder uploads (nama file otomatis di-encode: spasi, kurung, dll) */
+
 function upload_url($file = '')
 {
     return BASE_URL . 'uploads/' . rawurlencode((string) $file);
 }
 
-/** Redirect ke halaman di dalam website */
+
 function redirect($path = '')
 {
     header("Location: " . base_url($path));

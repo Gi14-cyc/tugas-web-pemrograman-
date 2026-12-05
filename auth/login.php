@@ -3,7 +3,7 @@ session_start();
 require_once __DIR__ . "/../config/koneksi.php";
 
 if (isset($_POST['login'])) {
-    // Mengamankan input email dari SQL Injection
+
     $email = mysqli_real_escape_string($koneksi, $_POST['email']);
     $password = $_POST['password'];
 
@@ -16,14 +16,14 @@ if (isset($_POST['login'])) {
             $_SESSION['nama'] = $data['nama'];
             $_SESSION['role'] = $data['role'];
 
-            // Pengaturan Redirect Berdasarkan Role
+
             if ($data['role'] == 'ketua') {
                 redirect("admin/dashboard.php");
             } elseif ($data['role'] == 'penulis') {
-                // Arahkan penulis ke halaman kelola artikel
+
                 redirect("admin/artikel/index.php");
             } else {
-                // Admin
+
                 redirect("admin/index.php");
             }
         } else {

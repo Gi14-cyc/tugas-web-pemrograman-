@@ -30,6 +30,17 @@ function waktu_lalu($datetime)
     }
 }
 
+function cuplikan_teks($teks, $panjang)
+{
+    $bersih = trim(strip_tags((string) $teks));
+    if (function_exists('mb_strlen') && function_exists('mb_substr')) {
+        return mb_strlen($bersih, 'UTF-8') > $panjang
+            ? mb_substr($bersih, 0, $panjang, 'UTF-8') . '...'
+            : $bersih . '...';
+    }
+    return substr($bersih, 0, $panjang) . '...';
+}
+
 $hero = mysqli_fetch_assoc(
     mysqli_query(
         $koneksi,
@@ -76,7 +87,7 @@ while ($kat_tmp = mysqli_fetch_assoc($kategori)) {
             'judul' => $s_row['judul'],
             'kategori' => $s_row['nama_kategori'] ?: $kat_tmp['nama_kategori'],
             'waktu' => waktu_lalu($s_row['tanggal']),
-            'cuplikan' => substr(strip_tags($s_row['isi_berita']), 0, 200) . '...',
+            'cuplikan' => cuplikan_teks($s_row['isi_berita'], 200),
             'gambar' => upload_url($s_row['thumbnail']),
             'link' => base_url('detail.php?id=' . (int) $s_row['id'])
         ];
@@ -84,23 +95,51 @@ while ($kat_tmp = mysqli_fetch_assoc($kategori)) {
 }
 ?>
 
+<style>
+    .index-hero-img {
+        width: 100%;
+        height: 230px;
+        object-fit: cover;
+        transition: opacity 0.25s ease;
+    }
+
+    .index-card-img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+    }
+
+    @media (min-width: 768px) {
+        .index-hero-img {
+            height: 450px;
+        }
+
+        .index-card-img {
+            height: 220px;
+        }
+    }
+</style>
+
 <div class="container mt-4">
     <?php if ($hero): ?>
         <div id="hero-portal-utama" class="card shadow border-0">
-            <img id="hero-img" src="<?= upload_url($hero['thumbnail']); ?>" class="card-img-top"
-                style="height:450px; object-fit:cover; transition: opacity 0.25s ease;">
+            <img id="hero-img" src="<?= htmlspecialchars(upload_url($hero['thumbnail']), ENT_QUOTES, 'UTF-8'); ?>"
+                alt="<?= htmlspecialchars($hero['judul'], ENT_QUOTES, 'UTF-8'); ?>" class="card-img-top index-hero-img">
             <div class="card-body p-4 p-md-5">
                 <div class="mb-2">
                     <span id="hero-kategori" class="badge bg-dark text-warning px-3 py-2">
-                        <?= htmlspecialchars($hero['nama_kategori']); ?>
+                        <?= htmlspecialchars($hero['nama_kategori'], ENT_QUOTES, 'UTF-8'); ?>
                     </span>
                     <small id="hero-waktu" class="text-muted ms-2">
-                        <?= waktu_lalu($hero['tanggal']); ?>
+                        <?= htmlspecialchars(waktu_lalu($hero['tanggal']), ENT_QUOTES, 'UTF-8'); ?>
                     </small>
                 </div>
-                <h2 id="hero-judul" class="mt-3"><?= htmlspecialchars($hero['judul']); ?></h2>
-                <p id="hero-cuplikan" class="text-secondary"><?= substr(strip_tags($hero['isi_berita']), 0, 200); ?>...</p>
-                <a id="hero-link" href="<?= base_url('detail.php?id=' . (int) $hero['id']); ?>" class="btn btn-dark px-4">
+                <h2 id="hero-judul" class="mt-3"><?= htmlspecialchars($hero['judul'], ENT_QUOTES, 'UTF-8'); ?></h2>
+                <p id="hero-cuplikan" class="text-secondary">
+                    <?= htmlspecialchars(cuplikan_teks($hero['isi_berita'], 200), ENT_QUOTES, 'UTF-8'); ?></p>
+                <a id="hero-link"
+                    href="<?= htmlspecialchars(base_url('detail.php?id=' . (int) $hero['id']), ENT_QUOTES, 'UTF-8'); ?>"
+                    class="btn btn-dark px-4">
                     Baca Selengkapnya
                 </a>
             </div>
@@ -112,26 +151,28 @@ while ($kat_tmp = mysqli_fetch_assoc($kategori)) {
     <h2 class="mb-4 pb-2 border-bottom">Berita Terbaru</h2>
     <div class="row">
         <?php while ($row = mysqli_fetch_assoc($terbaru)): ?>
-            <div class="col-md-4 mb-4">
+            <div class="col-12 col-sm-6 col-md-4 mb-4">
                 <div class="card h-100 shadow-sm">
-                    <img src="<?= upload_url($row['thumbnail']); ?>" class="card-img-top"
-                        style="height:220px; object-fit:cover;">
+                    <img src="<?= htmlspecialchars(upload_url($row['thumbnail']), ENT_QUOTES, 'UTF-8'); ?>"
+                        alt="<?= htmlspecialchars($row['judul'], ENT_QUOTES, 'UTF-8'); ?>"
+                        class="card-img-top index-card-img">
                     <div class="card-body d-flex flex-column">
                         <div>
                             <span class="badge bg-warning text-dark mb-1">
-                                <?= htmlspecialchars($row['nama_kategori']); ?>
+                                <?= htmlspecialchars($row['nama_kategori'], ENT_QUOTES, 'UTF-8'); ?>
                             </span>
-                            <h5 class="mt-2"><?= htmlspecialchars($row['judul']); ?></h5>
+                            <h5 class="mt-2"><?= htmlspecialchars($row['judul'], ENT_QUOTES, 'UTF-8'); ?></h5>
                             <small class="text-muted">
-                                <?= htmlspecialchars($row['nama']); ?> &nbsp; | &nbsp;
-                                <?= waktu_lalu($row['tanggal']); ?>
+                                <?= htmlspecialchars($row['nama'], ENT_QUOTES, 'UTF-8'); ?> &nbsp; | &nbsp;
+                                <?= htmlspecialchars(waktu_lalu($row['tanggal']), ENT_QUOTES, 'UTF-8'); ?>
                             </small>
                             <p class="mt-2 text-secondary">
-                                <?= substr(strip_tags($row['isi_berita']), 0, 100); ?>...
+                                <?= htmlspecialchars(cuplikan_teks($row['isi_berita'], 100), ENT_QUOTES, 'UTF-8'); ?>
                             </p>
                         </div>
                         <div class="mt-auto pt-2">
-                            <a href="<?= base_url('detail.php?id=' . (int) $row['id']); ?>" class="btn btn-outline-dark btn-sm px-3">
+                            <a href="<?= htmlspecialchars(base_url('detail.php?id=' . (int) $row['id']), ENT_QUOTES, 'UTF-8'); ?>"
+                                class="btn btn-outline-dark btn-sm px-3">
                                 Baca Selengkapnya
                             </a>
                         </div>
@@ -143,47 +184,50 @@ while ($kat_tmp = mysqli_fetch_assoc($kategori)) {
 </div>
 
 <?php foreach ($kategori_rows as $kat):
-        $id_kategori = (int) $kat['id'];
-        $artikel_kategori = mysqli_query(
-            $koneksi,
-            "SELECT artikel.*, users.nama
+    $id_kategori = (int) $kat['id'];
+    $artikel_kategori = mysqli_query(
+        $koneksi,
+        "SELECT artikel.*, users.nama
     FROM artikel
     LEFT JOIN users ON artikel.user_id = users.id
     WHERE kategori_id='$id_kategori'
     ORDER BY artikel.id DESC
     LIMIT 3"
-        );
+    );
 
-        if (mysqli_num_rows($artikel_kategori) == 0) {
-            continue;
-        }
-        ?>
+    if (mysqli_num_rows($artikel_kategori) == 0) {
+        continue;
+    }
+    ?>
     <div class="container mt-5">
         <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
-            <h2 class="mb-0"><?= htmlspecialchars($kat['nama_kategori']); ?></h2>
-            <a href="<?= base_url('kategori.php?id=' . (int) $kat['id']); ?>" class="btn btn-sm btn-outline-dark px-3">
+            <h2 class="mb-0"><?= htmlspecialchars($kat['nama_kategori'], ENT_QUOTES, 'UTF-8'); ?></h2>
+            <a href="<?= htmlspecialchars(base_url('kategori.php?id=' . (int) $kat['id']), ENT_QUOTES, 'UTF-8'); ?>"
+                class="btn btn-sm btn-outline-dark px-3">
                 Lihat Semua
             </a>
         </div>
         <div class="row">
             <?php while ($a = mysqli_fetch_assoc($artikel_kategori)): ?>
-                <div class="col-md-4 mb-4">
+                <div class="col-12 col-sm-6 col-md-4 mb-4">
                     <div class="card h-100 shadow-sm">
-                        <img src="<?= upload_url($a['thumbnail']); ?>" class="card-img-top"
-                            style="height:220px; object-fit:cover;">
+                        <img src="<?= htmlspecialchars(upload_url($a['thumbnail']), ENT_QUOTES, 'UTF-8'); ?>"
+                            alt="<?= htmlspecialchars($a['judul'], ENT_QUOTES, 'UTF-8'); ?>"
+                            class="card-img-top index-card-img">
                         <div class="card-body d-flex flex-column">
                             <div>
-                                <h5><?= htmlspecialchars($a['judul']); ?></h5>
+                                <h5><?= htmlspecialchars($a['judul'], ENT_QUOTES, 'UTF-8'); ?></h5>
                                 <small class="text-muted">
-                                    <?= htmlspecialchars($a['nama']); ?> &nbsp; | &nbsp;
-                                    <?= waktu_lalu($a['tanggal']); ?>
+                                    <?= htmlspecialchars($a['nama'], ENT_QUOTES, 'UTF-8'); ?> &nbsp; | &nbsp;
+                                    <?= htmlspecialchars(waktu_lalu($a['tanggal']), ENT_QUOTES, 'UTF-8'); ?>
                                 </small>
                                 <p class="mt-2 text-secondary">
-                                    <?= substr(strip_tags($a['isi_berita']), 0, 80); ?>...
+                                    <?= htmlspecialchars(cuplikan_teks($a['isi_berita'], 80), ENT_QUOTES, 'UTF-8'); ?>
                                 </p>
                             </div>
                             <div class="mt-auto pt-2">
-                                <a href="<?= base_url('detail.php?id=' . (int) $a['id']); ?>" class="btn btn-dark btn-sm px-3">
+                                <a href="<?= htmlspecialchars(base_url('detail.php?id=' . (int) $a['id']), ENT_QUOTES, 'UTF-8'); ?>"
+                                    class="btn btn-dark btn-sm px-3">
                                     Baca Selengkapnya
                                 </a>
                             </div>
@@ -198,7 +242,7 @@ while ($kat_tmp = mysqli_fetch_assoc($kategori)) {
 <script>
     (function () {
         const heroCard = document.getElementById('hero-portal-utama');
-        const slides = <?= json_encode($hero_slides, JSON_UNESCAPED_UNICODE); ?>;
+        const slides = <?= json_encode($hero_slides, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG); ?>;
         if (!heroCard || !Array.isArray(slides) || slides.length === 0) return;
 
         const imgEl = document.getElementById('hero-img');

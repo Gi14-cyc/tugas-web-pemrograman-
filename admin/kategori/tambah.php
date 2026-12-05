@@ -1,15 +1,17 @@
 <?php
 session_start();
 require_once "../../config/koneksi.php";
-if(!isset($_SESSION['role'])){
+if (!isset($_SESSION['role'])) {
     redirect("auth/login.php");
 }
 
-if(isset($_POST['simpan'])){
+if (isset($_POST['simpan'])) {
     $nama = $_POST['nama_kategori'];
-    mysqli_query($koneksi,
-    "INSERT INTO kategori(nama_kategori)
-    VALUES('$nama')");
+    mysqli_query(
+        $koneksi,
+        "INSERT INTO kategori(nama_kategori)
+    VALUES('$nama')"
+    );
     redirect("admin/kategori/index.php");
 }
 
@@ -18,25 +20,19 @@ include "../sidebar.php";
 ?>
 
 <div class="container-fluid">
-    <div class="card shadow">
+    <div class="card kelola-card shadow">
         <div class="card-body">
             <h3>Tambah Kategori</h3>
             <hr>
             <form method="POST">
                 <div class="mb-3">
                     <label>Nama Kategori</label>
-                    <input type="text"
-                           name="nama_kategori"
-                           class="form-control"
-                           required>
+                    <input type="text" name="nama_kategori" class="form-control" required>
                 </div>
-                <button type="submit"
-                        name="simpan"
-                        class="btn btn-primary">
+                <button type="submit" name="simpan" class="btn btn-3d-glossy btn-3d-coklat">
                     Simpan
                 </button>
-                <a href="<?= base_url('admin/kategori/index.php'); ?>"
-                   class="btn btn-secondary">
+                <a href="<?= base_url('admin/kategori/index.php'); ?>" class="btn btn-3d-glossy btn-3d-edit">
                     Kembali
                 </a>
             </form>
