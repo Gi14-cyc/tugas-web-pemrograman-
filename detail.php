@@ -138,7 +138,7 @@ while ($b = mysqli_fetch_assoc($query_balasan)) {
         class="img-fluid rounded-3 shadow-sm detail-thumb">
 
     <div class="mt-4 fs-6" style="line-height: 1.8;">
-        <?= nl2br(htmlspecialchars($data['isi_berita'], ENT_QUOTES, 'UTF-8')); ?>
+        <?= htmlspecialchars_decode($data['isi_berita'], ENT_QUOTES | ENT_HTML5); ?>
     </div>
 
     <div class="mt-4">
@@ -255,4 +255,4 @@ while ($b = mysqli_fetch_assoc($query_balasan)) {
     <?php endwhile; ?>
 </div>
 
-<?php include "includes/footer.php"; ?>[cite: 1]
+<?php include "includes/footer.php"; ?>
